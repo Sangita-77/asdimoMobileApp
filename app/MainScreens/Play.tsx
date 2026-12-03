@@ -52,22 +52,22 @@ export default function HomeScreen() {
       RingImage,
     ]);
 
-    const animation = Animated.loop(
-      Animated.sequence([
-        Animated.timing(scaleAnim, {
-          toValue: 0.8,
-          duration: 800,
-          useNativeDriver: true,
-        }),
-        Animated.timing(scaleAnim, {
-          toValue: 1,
-          duration: 800,
-          useNativeDriver: true,
-        }),
-      ]),
-    );
+    // const animation = Animated.loop(
+    //   Animated.sequence([
+    //     Animated.timing(scaleAnim, {
+    //       toValue: 0.8,
+    //       duration: 800,
+    //       useNativeDriver: true,
+    //     }),
+    //     Animated.timing(scaleAnim, {
+    //       toValue: 1,
+    //       duration: 800,
+    //       useNativeDriver: true,
+    //     }),
+    //   ]),
+    // );
 
-    animation.start();
+    // animation.start();
   }, []);
 
   return (
