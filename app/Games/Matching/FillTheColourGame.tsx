@@ -9,6 +9,11 @@ import {
   ImageSourcePropType,
   useWindowDimensions,
 } from "react-native";
+import type { GameResultPayload } from "../../../components/GameCompo/GameSession";
+import {
+  GameSessionControls,
+  useGameSession,
+} from "../../../components/GameCompo/GameSession";
 
 type Colour = {
   id: string;
@@ -24,8 +29,9 @@ type Fruit = {
 };
 
 interface Props {
+  gameId?: string;
   onBack?: () => void;
-  onComplete?: () => void;
+  onComplete?: (result: GameResultPayload) => void;
 }
 
 const colours: Colour[] = [
@@ -63,14 +69,23 @@ const fruits: Fruit[] = [
 ];
 
 const FillTheColourGame: React.FC<Props> = ({
+  gameId = "fill-the-colour",
   onBack,
   onComplete,
 }) => {
   const { width } = useWindowDimensions();
+  const {
+    elapsedSeconds,
+    hintsUsed,
+    tryUseHint,
+    completeGame,
+    resetGame,
+  } = useGameSession(gameId);
 
   const [selectedColour, setSelectedColour] = useState<string | null>("red");
   const [matchedFruits, setMatchedFruits] = useState<string[]>([]);
   const [wrongFruit, setWrongFruit] = useState<string | null>(null);
+  const [hintedFruit, setHintedFruit] = useState<string | null>(null);
   const [message, setMessage] = useState("Select a colour and matching fruit!");
 
   const isCompleted = matchedFruits.length === fruits.length;
@@ -90,7 +105,11 @@ const FillTheColourGame: React.FC<Props> = ({
         if (updatedMatches.length === fruits.length) {
         setSelectedColour(null);
         setMessage("🎉 Amazing! You completed the game!");
-        onComplete?.();
+        const result = completeGame();
+        if (result) {
+          console.log("Game completion payload:", result);
+          onComplete?.(result);
+        }
         } else {
         // Automatically select next colour
         const nextColour = colours.find(
@@ -115,7 +134,17 @@ const FillTheColourGame: React.FC<Props> = ({
     setSelectedColour("red");
     setMatchedFruits([]);
     setWrongFruit(null);
+      setHintedFruit(null);
     setMessage("Find the matching fruit!");
+      resetGame();
+    };
+
+    const handleHint = () => {
+      const nextFruit = fruits.find((fruit) => !matchedFruits.includes(fruit.id));
+      if (!nextFruit || !tryUseHint()) return;
+
+      setSelectedColour(nextFruit.colourId);
+      setHintedFruit(nextFruit.id);
     };
 
   const cardWidth = Math.min((width - 60) / 4, 230);
@@ -134,6 +163,14 @@ const FillTheColourGame: React.FC<Props> = ({
           <Text style={styles.headerIcon}>🔊</Text>
         </Pressable>
       </View>
+
+      <GameSessionControls
+        elapsedSeconds={elapsedSeconds}
+        hintsUsed={hintsUsed}
+        isCompleted={isCompleted}
+        onHint={handleHint}
+        style={styles.sessionControls}
+      />
 
       {/* Colour Cards */}
       <View style={styles.cardRow}>
@@ -183,6 +220,7 @@ const FillTheColourGame: React.FC<Props> = ({
                 { width: cardWidth },
                 isMatched && styles.matchedCard,
                 isWrong && styles.wrongCard,
+                hintedFruit === fruit.id && styles.hintedCard,
               ]}
             >
               <Image
@@ -235,6 +273,10 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: 50,
+  },
+  sessionControls: {
+    top: 90,
+    left: 20,
   },
   headerButton: {
     width: 65,
@@ -289,6 +331,10 @@ const styles = StyleSheet.create({
   },
   wrongCard: {
     borderColor: "#F44336",
+  },
+  hintedCard: {
+    borderColor: "#FF9800",
+    borderWidth: 8,
   },
   colourCircle: {
     width: "65%",
