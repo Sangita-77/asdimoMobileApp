@@ -19,7 +19,7 @@ export const ROUTES = {
 
   APP: {
     HOME: "/MainScreens/home",
-    LANDING: "/MainScreens/play",
+    LANDING: "/MainScreens/Play",
     SETTINGS: "/MainScreens/settings",
     CATEGORY: "/MainScreens/CategoryScreen",
   },
