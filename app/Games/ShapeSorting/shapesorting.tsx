@@ -21,6 +21,10 @@ import Animated, {
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ChalkCircle from "../../../components/AnimationCompo/Hinthand";
+import {
+  GameSessionControls,
+  useGameSession,
+} from "../../../components/GameCompo/GameSession";
 import { commonStyles } from "../../../constants/globalStyle";
 import { Theme } from "../../../constants/theme";
 import DraggablePiece from "./DraggablePiece";
@@ -62,6 +66,12 @@ export default function ShapeSorting({
   const { width, height } = useWindowDimensions();
   const router = useRouter();
   const { slots, pieces: piecesData } = game;
+  const {
+    elapsedSeconds,
+    hintsUsed,
+    tryUseHint,
+    completeGame,
+  } = useGameSession(`shape-sorting-${currentLevel}`);
   const [hintPath, setHintPath] = useState<{
     fromX: number;
     fromY: number;
@@ -147,6 +157,10 @@ export default function ShapeSorting({
 
   useEffect(() => {
     if (placed.length === game.pieces.length) {
+      const result = completeGame();
+      if (!result) return;
+      console.log("Game completion payload:", result);
+
       playWin();
 
       setShowCelebration(true); //START CONFETTI
@@ -161,7 +175,7 @@ export default function ShapeSorting({
         }
       }, 5000); // give time for animation
     }
-  }, [placed]);
+  }, [placed, completeGame]);
 
   return (
     <>
@@ -176,18 +190,20 @@ export default function ShapeSorting({
         >
           <GestureHandlerRootView style={{ flex: 1 }}>
             <View style={styles.container}>
-              <Text
-                style={styles.hintButton}
-                onPress={() => {
+              <GameSessionControls
+                elapsedSeconds={elapsedSeconds}
+                hintsUsed={hintsUsed}
+                isCompleted={placed.length === piecesData.length}
+                onHint={() => {
                   const remaining = piecesData.find(
                     (p) => !placed.includes(p.id),
                   );
                   if (!remaining) return;
 
-                  setShowHint(remaining.id);
-
                   const target = slots.find((s) => s.id === remaining.id);
                   if (!target) return;
+                  if (!tryUseHint()) return;
+                  setShowHint(remaining.id);
 
                   // calculate global positions
                   const fromX = pieceBoxLayout.x + remaining.startX;
@@ -203,9 +219,7 @@ export default function ShapeSorting({
                     setHintPath(null);
                   }, 4000);
                 }}
-              >
-                💡 Hint
-              </Text>
+              />
 
               {/* LEFT: PIECE BOX */}
               <View
@@ -454,16 +468,6 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     color: "white",
     fontSize: 24,
-  },
-  hintButton: {
-    position: "absolute",
-    top: 10,
-    left: 100,
-    backgroundColor: "gold",
-    padding: 10,
-    borderRadius: 10,
-    fontWeight: "bold",
-    zIndex: 99,
   },
   hintSlot: {
     borderWidth: 0,
