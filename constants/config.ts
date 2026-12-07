@@ -1,8 +1,8 @@
-// export const API_BASE_URL =
-//   "https://dreamgroupsindia.com/dev/asDimoBackend/api";
-
 export const API_BASE_URL =
-"http://localhost:4000/api";
+  "https://dreamgroupsindia.com/dev/asDimoBackend/api";
+
+// export const API_BASE_URL =
+// "http://localhost:6002/api";
 
 
 export const AUTH_ENDPOINTS = {
@@ -28,4 +28,5 @@ export const AUTH_ENDPOINTS = {
   paymentKey: "/payments/key",
   createOrder: "/payments/create-order",
   verifyPayment: "/payments/verify-payment",
+  saveGameResult: "/games/save-result",
 } as const;

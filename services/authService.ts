@@ -207,6 +207,33 @@ type AddChildInformationResponse = {
   data?: ChildInformationPayload & { _id: string; childId: number };
 };
 
+export type SaveGameResultPayload = {
+  userId?: number | string;
+  gameCategoryName: string;
+  gameName: string;
+  finishTime: number | string;
+  hintUsed?: number;
+};
+
+export type GameResultRecord = {
+  _id: string;
+  resultId?: number;
+  userId: number;
+  user?: string | null;
+  gameCategoryName: string;
+  gameName: string;
+  finishTime: number | string;
+  hintUsed: number;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+export type SaveGameResultResponse = {
+  success: boolean;
+  message?: string;
+  data?: GameResultRecord;
+};
+
 async function getStoredToken(key: string) {
   return AsyncStorage.getItem(key);
 }
@@ -1005,6 +1032,30 @@ export async function updateAppointmentPaymentStatus(
   );
 
   return response;
+}
+
+export async function saveGameResult(payload: SaveGameResultPayload) {
+  const resolvedUserId = payload.userId ?? (await getLoggedInUserId());
+  const hintUsed =
+    typeof payload.hintUsed === "number" &&
+    Number.isFinite(payload.hintUsed) &&
+    payload.hintUsed >= 0
+      ? payload.hintUsed
+      : 0;
+
+  return postAuthEndpoint<SaveGameResultResponse>(
+    AUTH_ENDPOINTS.saveGameResult,
+    {
+      ...(resolvedUserId !== null && resolvedUserId !== undefined
+        ? { userId: resolvedUserId }
+        : {}),
+      gameCategoryName: payload.gameCategoryName.trim(),
+      gameName: payload.gameName.trim(),
+      finishTime: payload.finishTime,
+      hintUsed,
+    },
+    true,
+  );
 }
 
 export async function refreshToken() {

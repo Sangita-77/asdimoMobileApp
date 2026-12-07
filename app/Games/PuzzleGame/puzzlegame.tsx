@@ -100,7 +100,10 @@ export default function PuzzleGame({
     hintsUsed,
     tryUseHint,
     completeGame,
-  } = useGameSession(`puzzle-${currentLevel}`);
+  } = useGameSession(`puzzle-${currentLevel}`, {
+    gameCategoryName: "Puzzle",
+    gameName: `Complete The Picture Level ${currentLevel}`,
+  });
   const [hintPath, setHintPath] = useState<{
     fromX: number;
     fromY: number;

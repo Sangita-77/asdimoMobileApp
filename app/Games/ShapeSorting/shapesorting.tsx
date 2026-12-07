@@ -71,7 +71,10 @@ export default function ShapeSorting({
     hintsUsed,
     tryUseHint,
     completeGame,
-  } = useGameSession(`shape-sorting-${currentLevel}`);
+  } = useGameSession(`shape-sorting-${currentLevel}`, {
+    gameCategoryName: "Matching",
+    gameName: `Shape Sorting Level ${currentLevel}`,
+  });
   const [hintPath, setHintPath] = useState<{
     fromX: number;
     fromY: number;
