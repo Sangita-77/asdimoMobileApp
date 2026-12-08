@@ -2,18 +2,20 @@ import LandscapeLock from "@/components/ui/ScreenOrientation";
 import { Asset } from "expo-asset";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect } from "react";
-import { Image, ImageSourcePropType, StyleSheet, View, useWindowDimensions } from "react-native";
-import { globalStyle } from "../../constants/globalStyle";
+import { Image, ImageSourcePropType, StyleSheet, View, useWindowDimensions, ImageBackground } from "react-native";
+import { globalStyle,commonStyles } from "../../constants/globalStyle";
 import CloudFloat from "../AnimationCompo/CloudFloat";
 import BackButton from "../ButtonCompo/BackButton";
 // const { width } = Dimensions.get("window");
-import { commonStyles } from "../../constants/globalStyle";
+import { SafeAreaView } from "react-native-safe-area-context";
+import SettingsButton from "../ButtonCompo/SettingsButton";
 
 interface BackgroundProps {
   dinoImage?: ImageSourcePropType;
+  Imagebackground?: ImageSourcePropType;
 }
 
-export default function Background({ dinoImage }: BackgroundProps) {
+export default function Background({ dinoImage, Imagebackground }: BackgroundProps) {
   const Rainbow = require("../../assets/images/Rainbow.png");
   const Cloude = require("../../assets/images/Cloude.png");
   const TreeLogin = require("../../assets/images/TreeLogin.png");
@@ -33,7 +35,32 @@ export default function Background({ dinoImage }: BackgroundProps) {
 
   return (
     <>
-      <LandscapeLock />
+    <LandscapeLock />
+        {Imagebackground ? (
+          <SafeAreaView style={globalStyle.safeArea} edges={["left", "right"]}>
+                <ImageBackground
+                  source={Imagebackground}
+                  style={commonStyles.absoluteFill}
+                  resizeMode="cover"
+                >
+                <BackButton />
+                {dinoImage && (
+                  <Image
+                    source={dinoImage}
+                    style={[
+                      styles.AnimDino,
+                      {
+                        width: width * 0.2,
+                        height: width * 0.25,
+                      },
+                    ]}
+                    resizeMode="contain"
+                  />
+                )}
+              </ImageBackground>
+              <SettingsButton/>
+          </SafeAreaView>
+      ) : (
       <LinearGradient
         colors={["#8AF8F8", "#FFA3D6"]}
         style={globalStyle.container}
@@ -70,7 +97,9 @@ export default function Background({ dinoImage }: BackgroundProps) {
         </View>
         <View>
         </View>
+        <SettingsButton/>
       </LinearGradient>
+      )}
     </>
   );
 }

@@ -5,7 +5,6 @@ import Header from "@/components/ui/Header";
 import OrientationLock from "@/components/ui/ScreenOrientation";
 import { API_BASE_URL } from "@/constants/config";
 import { ROUTES } from "@/constants/routes";
-
 import {
   AvailabilitySlot,
   getTherapistAvailability,
@@ -473,12 +472,7 @@ export default function BookDoctor() {
 
               {/* Clinic Address Card */}
               <View style={styles.clinicAddressCard}>
-                <Ionicons
-                  name="location-outline"
-                  size={22}
-                  color="#007CDD"
-                  style={styles.clinicAddressIcon}
-                />
+                <Ionicons name="location-outline" size={22} color="#007CDD" style={styles.clinicAddressIcon} />
                 <View style={styles.clinicAddressContent}>
                   <Text style={styles.clinicAddressTitle}>Clinic Address</Text>
                   <Text style={styles.clinicAddressText}>
@@ -504,11 +498,18 @@ export default function BookDoctor() {
                   groupedSlotsByMedium.map((group) => (
                     <View key={group.medium} style={styles.mediumGroup}>
                       <Text style={styles.mediumTitle}>
-                        {formatMediumLabel(group.medium)}
-                      </Text>
+                        {normalizeMedium(group.medium) === "home" ? (
+                          <Ionicons name="home-outline" size={20} color="#007CDD" />
+                        ) : normalizeMedium(group.medium) === "center" ? (
+                          <MaterialCommunityIcons name="home-plus" size={20} color="#007CDD" />
+                        ) : (
+                          <Ionicons name="videocam" size={20} color="#007CDD" />
+                        )} {formatMediumLabel(group.medium)}
+                      </Text> 
                       <View style={styles.timeContainer}>
                         {group.slots.map((slot) => {
                           const disabled = isPastTime(slot);
+                          // const normalizedMedium = normalizeMedium(slot.medium);
                           const isSelected = selectedSlots.some(
                             (item) => item._id === slot._id,
                           );
@@ -552,32 +553,19 @@ export default function BookDoctor() {
                   <View style={styles.previewList}>
                     {selectedSlots.map((slot) => {
                       const normalizedMedium = normalizeMedium(slot.medium);
-                      const isOnline = normalizedMedium === "online";
-
                       return (
                         <View key={slot._id} style={styles.previewRow}>
-                          <Ionicons
-                            name="checkmark-circle-outline"
-                            size={22}
-                            color="#007CDD"
-                          />
+                          <Ionicons name="checkmark-circle-outline" size={22} color="#007CDD" />
                           <Text style={styles.previewDateText}>
                             {formatPreviewDate(slot.date)}
                           </Text>
                           <View style={styles.previewMediumBadge}>
-                            {isOnline ? (
-                              <Ionicons
-                                name="videocam"
-                                size={15}
-                                color="#007CDD"
-                              />
-                            ) : (
-                              <MaterialCommunityIcons
-                                name="home-plus"
-                                size={16}
-                                color="#007CDD"
-                              />
-                            )}
+                            {normalizedMedium === "home" ? (
+                              <Ionicons name="home-outline" size={16} color="#007CDD" />
+                            ) : normalizedMedium === "center" ? (
+                              <MaterialCommunityIcons name="home-plus" size={16} color="#007CDD" />
+                            ) : (<Ionicons name="videocam" size={16} color="#007CDD" />)
+                            }
                           </View>
                           <Text style={styles.previewTimeText}>
                             {formatPreviewTime(slot.time)}
@@ -683,7 +671,7 @@ const styles = StyleSheet.create({
   },
   specialityItem: {
     flex: 1,
-    alignItems: "flex-start",
+    alignItems: "center",
   },
   specialityTitle: {
     color: "#000000",
@@ -743,13 +731,7 @@ const styles = StyleSheet.create({
   clinicAddressCard: {
     flexDirection: "row",
     alignItems: "flex-start",
-    backgroundColor: "#FAFAFA",
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#F3F4F6",
-    paddingVertical: 14,
-    paddingHorizontal: 14,
-    marginTop: 16,
+    marginTop: 12,
     marginBottom: 8,
     gap: 10,
   },

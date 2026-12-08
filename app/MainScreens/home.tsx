@@ -5,7 +5,7 @@ import CompoLoginBack from '@/components/ui/CompoLoginBack';
 import { ROUTES } from "@/constants/routes";
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from "expo-router";
-import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View, } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View, Pressable} from 'react-native';
 import { getDynamicStyles, globalStyle } from '../../constants/globalStyle';
 import { useEffect} from "react";
 import { Asset } from "expo-asset";
@@ -109,7 +109,6 @@ function LandingScreen() {
             }
             onPress={() => {
               playClickSound();
-
               transition.current?.cover(() => {
                 router.push(ROUTES.APP.SETTINGS);
               });
@@ -133,6 +132,17 @@ function LandingScreen() {
             nestedScrollEnabled
           >
           {cards.map((card, index) => (
+
+            <Pressable
+            key={index}
+            onPress={() => {
+              playClickSound();
+
+              transition.current?.cover(() => {
+                router.push(card.route);
+              });
+            }}
+          >
             <LinearGradient
               key={index}
               colors={card.colors}
@@ -156,7 +166,7 @@ function LandingScreen() {
                 }}
                 resizeMode="contain"
               />
-              <View style={{ width: width * 0.06,}}>
+              <View style={{ width: width * 0.02,}}>
               <Button
                 text=""
                 style={styles.arrowButton}
@@ -170,15 +180,10 @@ function LandingScreen() {
                     resizeMode="contain"
                   />
                 }
-                onPress={() => {
-                  playClickSound();
-                  transition.current?.cover(() => {
-                    router.push(card.route);
-                  });
-                }}
               />
               </View>
             </LinearGradient>
+          </Pressable>
           ))}
         </ScrollView>
       </View>
