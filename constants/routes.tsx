@@ -34,6 +34,12 @@ export const ROUTES = {
     PUZZLE_7: "/Games/PuzzleGame/puzzlegame17",
   },
 
+  CONCEPTDEVELOPMENT:{
+    CONGNATIVE: "/Games/Cognative/ConceptDevelopement/FullandEmpty",
+  },
+
+
+
   SHAPESORTING: {
     SHAPESORTING_1: "/Games/ShapeSorting/shapesorting11",
     SHAPESORTING_2: "/Games/ShapeSorting/shapesorting12",

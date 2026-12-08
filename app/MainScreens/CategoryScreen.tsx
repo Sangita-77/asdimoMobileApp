@@ -52,12 +52,12 @@ const categories = [
     icon: images.Matching,
     route: ROUTES.SHAPESORTING.SHAPESORTING_1,
   },
-  // {
-  //   id: 3,
-  //   title: "Color Matching",
-  //   icon: images.ShapeMatchingIcon,
-  //   route: ROUTES.SHAPESORTING.SHAPESORTING_1,
-  // },
+  {
+    id: 2,
+    title: "Cognative ",
+    icon: images.ShapeMatchingIcon,
+    route: ROUTES.CONCEPTDEVELOPMENT.CONGNATIVE,
+  },
 ];
 
 export default function HomeScreen() {
