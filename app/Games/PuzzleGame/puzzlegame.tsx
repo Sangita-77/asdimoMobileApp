@@ -96,12 +96,12 @@ export default function PuzzleGame({
   const router = useRouter();
   const { slots, fullpieces, pieces: piecesData } = game;
   const {
-    elapsedSeconds,
+    elapsedSeconds, 
     hintsUsed,
     tryUseHint,
     completeGame,
   } = useGameSession(`puzzle-${currentLevel}`, {
-    gameCategoryName: "Puzzle",
+    gameCategoryName: "Cognative",
     gameName: `Complete The Picture Level ${currentLevel}`,
   });
   const [hintPath, setHintPath] = useState<{
