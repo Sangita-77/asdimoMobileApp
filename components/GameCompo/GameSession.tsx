@@ -1,21 +1,69 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
+import { saveGameResult } from "@/services/authService";
 
 export const MAX_GAME_HINTS = 2;
 
 export type GameResultPayload = {
   gameId: string;
+  gameCategoryName: string;
+  gameName: string;
   elapsedSeconds: number;
+  finishTime: number;
   hintsUsed: number;
+  hintUsed: number;
 };
 
-export function useGameSession(gameId: string) {
+export type UseGameSessionOptions = {
+  gameCategoryName?: string;
+  gameName?: string;
+  autoSave?: boolean;
+};
+
+function formatTitleCase(value: string) {
+  return value
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function resolveGameMetadata(
+  gameId: string,
+  options?: UseGameSessionOptions,
+) {
+  const normalizedId = gameId.trim();
+  const levelMatch = normalizedId.match(/^(.*?)[-_](\d+)$/);
+  const baseSlug = levelMatch ? levelMatch[1] : normalizedId;
+  const levelNumber = levelMatch ? levelMatch[2] : null;
+
+  const fallbackCategory =
+    formatTitleCase(baseSlug) || "General";
+  const fallbackName = levelNumber
+    ? `${fallbackCategory} Level ${levelNumber}`
+    : fallbackCategory;
+
+  const gameCategoryName =
+    options?.gameCategoryName?.trim() || fallbackCategory;
+  const gameName = options?.gameName?.trim() || fallbackName;
+
+  return { gameCategoryName, gameName };
+}
+
+export function useGameSession(
+  gameId: string,
+  options?: UseGameSessionOptions,
+) {
   const startedAt = useRef<number | null>(null);
   const hintsUsedRef = useRef(0);
   const completedRef = useRef(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [hintsUsed, setHintsUsed] = useState(0);
+  const [isSavingResult, setIsSavingResult] = useState(false);
+
+  const autoSave = options?.autoSave ?? true;
+  const { gameCategoryName, gameName } = resolveGameMetadata(gameId, options);
 
   useEffect(() => {
     startedAt.current = Date.now();
@@ -53,13 +101,45 @@ export function useGameSession(gameId: string) {
 
     completedRef.current = true;
     const startTime = startedAt.current ?? Date.now();
-    const result = {
+    const finishSeconds = Math.max(
+      0,
+      Math.floor((Date.now() - startTime) / 1000),
+    );
+    const totalHintsUsed = hintsUsedRef.current;
+
+    setElapsedSeconds(finishSeconds);
+
+    const result: GameResultPayload = {
       gameId,
-      elapsedSeconds: Math.floor((Date.now() - startTime) / 1000),
-      hintsUsed: hintsUsedRef.current,
+      gameCategoryName,
+      gameName,
+      elapsedSeconds: finishSeconds,
+      finishTime: finishSeconds,
+      hintsUsed: totalHintsUsed,
+      hintUsed: totalHintsUsed,
     };
+
+    if (autoSave) {
+      setIsSavingResult(true);
+      void saveGameResult({
+        gameCategoryName,
+        gameName,
+        finishTime: finishSeconds,
+        hintUsed: totalHintsUsed,
+      })
+        .then((response) => {
+          console.log("Game result saved:", response);
+        })
+        .catch((error) => {
+          console.error("Failed to save game result:", error);
+        })
+        .finally(() => {
+          setIsSavingResult(false);
+        });
+    }
+
     return result;
-  }, [gameId]);
+  }, [autoSave, gameCategoryName, gameId, gameName]);
 
   const resetGame = useCallback(() => {
     startedAt.current = Date.now();
@@ -67,11 +147,13 @@ export function useGameSession(gameId: string) {
     completedRef.current = false;
     setElapsedSeconds(0);
     setHintsUsed(0);
+    setIsSavingResult(false);
   }, []);
 
   return {
     elapsedSeconds,
     hintsUsed,
+    isSavingResult,
     tryUseHint,
     completeGame,
     resetGame,

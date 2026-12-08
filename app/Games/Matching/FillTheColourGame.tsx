@@ -30,6 +30,8 @@ type Fruit = {
 
 interface Props {
   gameId?: string;
+  gameCategoryName?: string;
+  gameName?: string;
   onBack?: () => void;
   onComplete?: (result: GameResultPayload) => void;
 }
@@ -70,6 +72,8 @@ const fruits: Fruit[] = [
 
 const FillTheColourGame: React.FC<Props> = ({
   gameId = "fill-the-colour",
+  gameCategoryName = "Matching",
+  gameName = "Fill The Colour",
   onBack,
   onComplete,
 }) => {
@@ -80,7 +84,10 @@ const FillTheColourGame: React.FC<Props> = ({
     tryUseHint,
     completeGame,
     resetGame,
-  } = useGameSession(gameId);
+  } = useGameSession(gameId, {
+    gameCategoryName,
+    gameName,
+  });
 
   const [selectedColour, setSelectedColour] = useState<string | null>("red");
   const [matchedFruits, setMatchedFruits] = useState<string[]>([]);
