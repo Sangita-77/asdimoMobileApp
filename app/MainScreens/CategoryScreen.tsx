@@ -46,22 +46,18 @@ interface Category {
 }
 
 const categories = [
-  // { id: 1, title: "Puzzle", icon: images.PuzzleIcon, route: ROUTES.PUZZLE.PUZZLE_1, },
   {
-    id: 2,
+    id: 1,
     title: "Matching",
     icon: images.Matching,
     route: ROUTES.SHAPESORTING.SHAPESORTING_1,
   },
   {
-    id: 3,
-    title: "Color Matching",
+    id: 2,
+    title: "Cognative ",
     icon: images.ShapeMatchingIcon,
-    route: ROUTES.SHAPESORTING.SHAPESORTING_1,
+    route: ROUTES.CONCEPTDEVELOPMENT.CONGNATIVE,
   },
-  // { id: 3, title: "Emotions", icon: images.emotions, route: "/emotions", },
-  // { id: 4, title: "Motor Skill", icon: images.motorSkill, route: "/motor-skill", },
-  // { id: 5, title: "Sequencing", icon: images.sequencing, route: "/motor-skill", },
 ];
 
 export default function HomeScreen() {

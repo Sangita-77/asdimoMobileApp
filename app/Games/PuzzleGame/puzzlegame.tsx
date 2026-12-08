@@ -9,7 +9,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   Image,
   ImageBackground,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -24,6 +23,10 @@ import Animated, {
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 import ChalkCircle from "../../../components/AnimationCompo/Hinthand";
+import {
+  GameSessionControls,
+  useGameSession,
+} from "../../../components/GameCompo/GameSession";
 import { commonStyles } from "../../../constants/globalStyle";
 import { Theme } from "../../../constants/theme";
 import DraggablePiece from "./DraggablePiece";
@@ -35,7 +38,6 @@ const TitleBoard = require("@/assets/images/TitleBoard.png");
 const settingsImg = require("@/assets/images/settingButton.png");
 const BackButtonIcon = require("@/assets/images/BackButton.png");
 // const OverlayImage = require("@/assets/images/OverlayGame.png");
-const HintBulb = require("@/assets/images/HintBulb.png");
 const dinoimg = require("@/assets/images/dino-img01.png");
 const roundSlot = require("@/assets/images/roundSlot.png");
 
@@ -93,6 +95,15 @@ export default function PuzzleGame({
 
   const router = useRouter();
   const { slots, fullpieces, pieces: piecesData } = game;
+  const {
+    elapsedSeconds, 
+    hintsUsed,
+    tryUseHint,
+    completeGame,
+  } = useGameSession(`puzzle-${currentLevel}`, {
+    gameCategoryName: "Cognative",
+    gameName: `Complete The Picture Level ${currentLevel}`,
+  });
   const [hintPath, setHintPath] = useState<{
     fromX: number;
     fromY: number;
@@ -127,7 +138,6 @@ export default function PuzzleGame({
       SlotBG,
       settingsImg,
       BackButtonIcon,
-      HintBulb,
       dinoimg,
       roundSlot,
     ]);
@@ -191,6 +201,10 @@ export default function PuzzleGame({
 
   useEffect(() => {
     if (placed.length === game.pieces.length) {
+      const result = completeGame();
+      if (!result) return;
+      console.log("Game completion payload:", result);
+
       playWin();
 
       setShowCelebration(true); //START CONFETTI
@@ -205,7 +219,7 @@ export default function PuzzleGame({
         }
       }, 5000); // give time for animation
     }
-  }, [placed]);
+  }, [placed, completeGame]);
 
   return (
     <>
@@ -233,18 +247,20 @@ export default function PuzzleGame({
                 },
               ]}
             >
-              <Pressable
-                style={styles.hintButton}
-                onPress={() => {
+              <GameSessionControls
+                elapsedSeconds={elapsedSeconds}
+                hintsUsed={hintsUsed}
+                isCompleted={placed.length === piecesData.length}
+                onHint={() => {
                   const remaining = piecesData.find(
                     (p) => !placed.includes(p.id),
                   );
                   if (!remaining) return;
 
-                  setShowHint(remaining.id);
-
                   const target = slots.find((s) => s.id === remaining.id);
                   if (!target) return;
+                  if (!tryUseHint()) return;
+                  setShowHint(remaining.id);
 
                   // calculate global positions
                   const fromX = pieceBoxLayout.x + remaining.startX;
@@ -260,13 +276,7 @@ export default function PuzzleGame({
                     setHintPath(null);
                   }, 4000);
                 }}
-              >
-                <Image
-                  source={HintBulb}
-                  style={{ width: 47, height: 47 }}
-                  resizeMode="contain"
-                />
-              </Pressable>
+              />
 
               {/* LEFT: PIECE BOX */}
               <View
@@ -528,7 +538,6 @@ const styles = StyleSheet.create({
   slot: { position: "absolute", width: SIZE, height: SIZE },
   piece: { position: "absolute", width: SIZE, height: SIZE, borderRadius: 10 },
   winText: { position: "absolute", bottom: 50, alignSelf: "center", color: "white", fontSize: 24, },
-  hintButton: { position: "absolute", top: 5, left: 100, zIndex: 99 },
   hintSlot: { borderWidth: 0, borderColor: "gold", boxShadow: "0px 0px 100px yellow", elevation: 10, borderRadius: 100, backgroundColor: "#ffd9001f", },
   hintPiece: { borderWidth: 0, borderColor: "gold", boxShadow: "0px 0px 100px gold", elevation: 100, backgroundColor: "#ffd9001f", borderRadius: 100, },
   // Overlayer:{position: "absolute", right: 0, bottom: 0,},

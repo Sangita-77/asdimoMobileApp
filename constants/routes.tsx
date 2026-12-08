@@ -19,7 +19,7 @@ export const ROUTES = {
 
   APP: {
     HOME: "/MainScreens/home",
-    LANDING: "/MainScreens/play",
+    LANDING: "/MainScreens/Play",
     SETTINGS: "/MainScreens/settings",
     CATEGORY: "/MainScreens/CategoryScreen",
   },
@@ -33,6 +33,12 @@ export const ROUTES = {
     PUZZLE_6: "/Games/PuzzleGame/puzzlegame16",
     PUZZLE_7: "/Games/PuzzleGame/puzzlegame17",
   },
+
+  CONCEPTDEVELOPMENT:{
+    CONGNATIVE: "/Games/Cognative/ConceptDevelopement/FullandEmpty",
+  },
+
+
 
   SHAPESORTING: {
     SHAPESORTING_1: "/Games/ShapeSorting/shapesorting11",
