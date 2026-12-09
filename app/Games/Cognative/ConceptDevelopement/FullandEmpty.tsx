@@ -23,7 +23,7 @@ export default function FullandEmpty() {
       ],
     },
     {
-      title: "Identify the Empty Box",
+      title: "Identify the Empty Cup",
       correctAnswer: "emptycup",
       elements: [
         {
