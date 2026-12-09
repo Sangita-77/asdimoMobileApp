@@ -8,21 +8,22 @@ import {
   View,
 } from "react-native";
 import PuzzleGame from "./puzzlegame";
-import { commonStyles } from "../../../constants/globalStyle";
+import { commonStyles } from "@/constants/globalStyle";
 
 // LOAD ONCE (outside component)
-const lionOne = require("@/assets/images/puzzleGameElements/lionOne.png");
-const lionSlotOne = require("@/assets/images/puzzleGameElements/lionSlotOne.png");
-const lionTwo = require("@/assets/images/puzzleGameElements/lionTwo.png");
-const lionSlotTwo = require("@/assets/images/puzzleGameElements/lionSlotTwo.png");
-const lionThree = require("@/assets/images/puzzleGameElements/lionThree.png");
-const lionSlotThree = require("@/assets/images/puzzleGameElements/lionSlotThree.png");
-const lionFull = require("@/assets/images/puzzleGameElements/lionfull.png");
+const BananaOne = require("@/assets/images/puzzleGameElements/BananaOne.png");
+const BananaSlotOne = require("@/assets/images/puzzleGameElements/BananaSlotOne.png");
+const BananaTwo = require("@/assets/images/puzzleGameElements/BananaTwo.png");
+const BananaSlotTwo = require("@/assets/images/puzzleGameElements/BananaSlotTwo.png");
+const BananaFull = require("@/assets/images/puzzleGameElements/bananafull.png");
 
 export default function PuzzleGame1() {
   const [ready, setReady] = useState(false);
   const [showLevelOverlay, setShowLevelOverlay] = useState(true);
   const { width, height } = useWindowDimensions();
+
+  // const vw = (value: number) => (width * value) / 100;
+  // const vh = (value: number) => (height * value) / 100;
 
   // Reference design size
   const BASE_WIDTH = 844;
@@ -45,7 +46,7 @@ export default function PuzzleGame1() {
 
   useEffect(() => {
     async function preload() {
-      await Asset.loadAsync([lionOne, lionSlotOne, lionTwo, lionSlotTwo, lionThree, lionSlotThree, lionFull]);
+      await Asset.loadAsync([BananaOne, BananaSlotOne, BananaTwo, BananaSlotTwo, BananaFull]);
       setReady(true);
     }
 
@@ -78,29 +79,37 @@ export default function PuzzleGame1() {
 
   if (!ready) return null;
 
-  const level7Data = {
+  const level3Data = {
     slots: [
-      { id: 1, width: s(167), height: s(163), x: s(76), y: s(44), image: lionSlotOne, },
-      { id: 2, width: s(120), height: s(124.9), x: s(107), y: s(163), image: lionSlotTwo, },
-      { id: 3, width: s(183.7), height: s(158), x: s(137), y: s(122), image: lionSlotThree, },
+      // { id: 1, width: 149, height: 106, x: 81, y: 185, image: BananaSlotOne, },
+      // { id: 2, width: 111, height: 226, x: 209, y: 73.24, image: BananaSlotTwo, },
+      // { id: 1, width: vw(15.99), height: vw(11.37), x: vw(8.60), y: vw(19.85), image: BananaSlotOne, },
+      // { id: 2, width: vw(11.91), height: vw(24.25), x: vw(22.42), y: vw(7.86), image: BananaSlotTwo, },
+      { id: 1, width: s(149), height: s(106), x: s(63), y: s(166), image: BananaSlotOne, },
+      { id: 2, width: s(111), height: s(226), x: s(192), y: s(54), image: BananaSlotTwo, },
     ],
-    
+
     pieces: [
-      { id: 1, width: s(167), height: s(165), startX: s(47), startY: s(126), image: lionOne, },
-      { id: 2, width: s(120), height: s(124.9), startX: s(79), startY: s(-4), image: lionTwo, },
-      { id: 3, width: s(183.7), height: s(158), startX: s(-60), startY: s(1), image: lionThree, },
+      // { id: 1, width: 148, height: 108, startX: 42, startY: 194, image: BananaOne, },
+      // { id: 2, width: 112, height: 225, startX: 2.016, startY: 0.2, image: BananaTwo, },
+      // { id: 1, width: vw(15.88), height: vw(11.59), startX: 42, startY: 194, image: BananaOne, },
+      // { id: 2, width: vw(12.02), height: vw(24.14), startX: 2.016, startY: 0.2, image: BananaTwo, },
+      { id: 1, width: s(149), height: s(106), startX: s(42), startY: s(182), image: BananaOne, },
+      { id: 2, width: s(111), height: s(226), startX: s(2.016), startY: s(0.2), image: BananaTwo, },
     ],
 
     fullpieces: [
-      { id: 1, width: s(94), height: s(93), x: s(39), y: s(-1), image: lionFull, },
+      // { id: 1, width: 107, height: 87, x: 49, y: 13, image: BananaFull, },
+      // { id: 1, width: vw(11.48), height: vw(9.33), x: vw(5.26), y: vw(1.39), image: BananaFull, },
+      { id: 1, width: s(93), height: s(81), x: s(39), y: s(6), image: BananaFull, },
     ],
   };
 
   return (
     <View style={{ flex: 1 }}>
       <PuzzleGame
-        game={level7Data}
-        currentLevel={7}
+        game={level3Data}
+        currentLevel={3}
       />
       {showLevelOverlay && (
         <View style={styles.overlay}>
@@ -113,7 +122,7 @@ export default function PuzzleGame1() {
               },
             ]}
           >
-            <Text style={styles.levelText}>LEVEL 7</Text>
+            <Text style={styles.levelText}>LEVEL 3</Text>
           </Animated.View>
         </View>
       )}
