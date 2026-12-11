@@ -25,20 +25,18 @@ export const ROUTES = {
   },
 
   PUZZLE: {
-    PUZZLE_1: "/Games/PuzzleGame/puzzlegame11",
-    PUZZLE_2: "/Games/PuzzleGame/puzzlegame12",
-    PUZZLE_3: "/Games/PuzzleGame/puzzlegame13",
-    PUZZLE_4: "/Games/PuzzleGame/puzzlegame14",
-    PUZZLE_5: "/Games/PuzzleGame/puzzlegame15",
-    PUZZLE_6: "/Games/PuzzleGame/puzzlegame16",
-    PUZZLE_7: "/Games/PuzzleGame/puzzlegame17",
+    PUZZLE_1: "/Games/Cognative/Puzzle/puzzlegame11",
+    PUZZLE_2: "/Games/Cognative/Puzzle/puzzlegame12",
+    PUZZLE_3: "/Games/Cognative/Puzzle/puzzlegame13",
+    PUZZLE_4: "/Games/Cognative/Puzzle/puzzlegame14",
+    PUZZLE_5: "/Games/Cognative/Puzzle/puzzlegame15",
+    PUZZLE_6: "/Games/Cognative/Puzzle/puzzlegame16",
+    PUZZLE_7: "/Games/Cognative/Puzzle/puzzlegame17",
   },
 
   CONCEPTDEVELOPMENT:{
     CONGNATIVE: "/Games/Cognative/ConceptDevelopement/FullandEmpty",
   },
-
-
 
   SHAPESORTING: {
     SHAPESORTING_1: "/Games/ShapeSorting/shapesorting11",

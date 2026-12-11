@@ -8,7 +8,7 @@ import {
   View,
 } from "react-native";
 import PuzzleGame from "./puzzlegame";
-import { commonStyles } from "../../../constants/globalStyle";
+import { commonStyles } from "@/constants/globalStyle";
 
 
 // LOAD ONCE (outside component)

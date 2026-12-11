@@ -56,7 +56,7 @@ const categories = [
     id: 2,
     title: "Cognative ",
     icon: images.ShapeMatchingIcon,
-    route: ROUTES.CONCEPTDEVELOPMENT.CONGNATIVE,
+    route: ROUTES.PUZZLE.PUZZLE_1,
   },
 ];
 

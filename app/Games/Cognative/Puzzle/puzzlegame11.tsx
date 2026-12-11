@@ -8,16 +8,14 @@ import {
   View,
 } from "react-native";
 import PuzzleGame from "./puzzlegame";
-import { commonStyles } from "../../../constants/globalStyle";
+import { commonStyles } from "@/constants/globalStyle";
 
 // LOAD ONCE (outside component)
-const GiraffeOne = require("@/assets/images/puzzleGameElements/giraffeOne.png");
-const GiraffeSlotOne = require("@/assets/images/puzzleGameElements/giraffeSlotOne.png");
-const GiraffeTwo = require("@/assets/images/puzzleGameElements/giraffeTwo.png");
-const GiraffeSlotTwo = require("@/assets/images/puzzleGameElements/giraffeSlotTwo.png");
-const GiraffeThree = require("@/assets/images/puzzleGameElements/giraffeThree.png");
-const GiraffeSlotThree = require("@/assets/images/puzzleGameElements/giraffeSlotThree.png");
-const GiraffeFull = require("@/assets/images/puzzleGameElements/giraffefull.png");
+const BrinjalOne = require("@/assets/images/puzzleGameElements/brinjalOne.png");
+const BrinjalSlotOne = require("@/assets/images/puzzleGameElements/brinjalSlotOne.png");
+const BrinjalTwo = require("@/assets/images/puzzleGameElements/brinjalTwo.png");
+const BrinjalSlotTwo = require("@/assets/images/puzzleGameElements/brinjalSlotTwo.png");
+const BrinjalFull = require("@/assets/images/puzzleGameElements/brinjalfull.png");
 
 export default function PuzzleGame1() {
   const [ready, setReady] = useState(false);
@@ -45,7 +43,7 @@ export default function PuzzleGame1() {
 
   useEffect(() => {
     async function preload() {
-      await Asset.loadAsync([GiraffeOne, GiraffeSlotOne, GiraffeTwo, GiraffeSlotTwo, GiraffeThree, GiraffeSlotThree, GiraffeFull]);
+      await Asset.loadAsync([BrinjalOne, BrinjalSlotOne, BrinjalTwo, BrinjalSlotTwo, BrinjalFull,]);
       setReady(true);
     }
 
@@ -78,32 +76,33 @@ export default function PuzzleGame1() {
 
   if (!ready) return null;
 
-  const level6Data = {
+  const level1Data = {
     slots: [
-      // { id: 1, width: 158, height: 171, x: 56, y: 53, image: GiraffeSlotOne, },
-      // { id: 2, width: 101, height: 83, x: 180, y: 121, image: GiraffeSlotTwo, },
-      // { id: 3, width: 208, height: 139, x: 128, y: 179, image: GiraffeSlotThree, },
-      { id: 1, width: s(148), height: s(161), x: s(56), y: s(43), image: GiraffeSlotOne, },
-      { id: 2, width: s(92), height: s(76), x: s(173), y: s(109), image: GiraffeSlotTwo, },
-      { id: 3, width: s(197), height: s(127), x: s(121), y: s(163), image: GiraffeSlotThree, },
+      // { id: 1, width: 102, height: 147, x: 130, y: 166, image: BrinjalSlotOne, },
+      // { id: 2, width: 84, height: 194, x: 177, y: 55, image: BrinjalSlotTwo, },
+      { id: 1, width: s(102), height: s(142), x: s(129), y: s(148), image: BrinjalSlotOne,},
+      { id: 2, width: s(84), height: s(189), x: s(176), y: s(39), image: BrinjalSlotTwo,},
     ],
-    
+
     pieces: [
-      { id: 1, width: s(148), height: s(161), startX: s(47), startY: s(126), image: GiraffeOne, },
-      { id: 2, width: s(92.3), height: s(77.3), startX: s(-4), startY: s(178), image: GiraffeTwo, },
-      { id: 3, width: s(197), height: s(127), startX: s(-14), startY: s(-12), image: GiraffeThree, },
+      // { id: 1, width: 105, height: 145, startX: 30, startY: 10, image: BrinjalOne, },
+      // { id: 2, width: 87, height: 194, startX: 100, startY: 115, image: BrinjalTwo, },
+      { id: 1, width: s(102), height: s(142), startX: s(21), startY: s(4), image: BrinjalOne, },
+      { id: 2, width: s(84), height: s(189), startX: s(100), startY: s(102), image: BrinjalTwo, },
     ],
 
     fullpieces: [
-      { id: 1, width: s(90), height: s(85), x: s(37), y: s(4), image: GiraffeFull, },
+      // { id: 1, width: 65, height: 109, x: 72, y: 3, image: BrinjalFull, },
+      { id: 1, width: s(65), height: s(102), x: s(56), y: s(-7), image: BrinjalFull, },
     ],
   };
+
 
   return (
     <View style={{ flex: 1 }}>
       <PuzzleGame
-        game={level6Data}
-        currentLevel={6}
+        game={level1Data}
+        currentLevel={1}
       />
       {showLevelOverlay && (
         <View style={styles.overlay}>
@@ -116,7 +115,7 @@ export default function PuzzleGame1() {
               },
             ]}
           >
-            <Text style={styles.levelText}>LEVEL 6</Text>
+            <Text style={styles.levelText}>LEVEL 1</Text>
           </Animated.View>
         </View>
       )}

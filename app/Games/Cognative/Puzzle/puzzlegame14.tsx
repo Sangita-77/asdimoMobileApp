@@ -8,14 +8,14 @@ import {
   View,
 } from "react-native";
 import PuzzleGame from "./puzzlegame";
-import { commonStyles } from "../../../constants/globalStyle";
+import { commonStyles } from "@/constants/globalStyle";
 
 // LOAD ONCE (outside component)
-const BananaOne = require("@/assets/images/puzzleGameElements/BananaOne.png");
-const BananaSlotOne = require("@/assets/images/puzzleGameElements/BananaSlotOne.png");
-const BananaTwo = require("@/assets/images/puzzleGameElements/BananaTwo.png");
-const BananaSlotTwo = require("@/assets/images/puzzleGameElements/BananaSlotTwo.png");
-const BananaFull = require("@/assets/images/puzzleGameElements/bananafull.png");
+const AppleOne = require("@/assets/images/puzzleGameElements/appleOne.png");
+const AppleSlotOne = require("@/assets/images/puzzleGameElements/appleSlotOne.png");
+const AppleTwo = require("@/assets/images/puzzleGameElements/appleTwo.png");
+const AppleSlotTwo = require("@/assets/images/puzzleGameElements/appleSlotTwo.png");
+const AppleFull = require("@/assets/images/puzzleGameElements/applefull.png");
 
 export default function PuzzleGame1() {
   const [ready, setReady] = useState(false);
@@ -46,7 +46,7 @@ export default function PuzzleGame1() {
 
   useEffect(() => {
     async function preload() {
-      await Asset.loadAsync([BananaOne, BananaSlotOne, BananaTwo, BananaSlotTwo, BananaFull]);
+      await Asset.loadAsync([AppleOne, AppleSlotOne, AppleTwo, AppleSlotTwo, AppleFull]);
       setReady(true);
     }
 
@@ -79,37 +79,36 @@ export default function PuzzleGame1() {
 
   if (!ready) return null;
 
-  const level3Data = {
+  const level4Data = {
     slots: [
-      // { id: 1, width: 149, height: 106, x: 81, y: 185, image: BananaSlotOne, },
-      // { id: 2, width: 111, height: 226, x: 209, y: 73.24, image: BananaSlotTwo, },
-      // { id: 1, width: vw(15.99), height: vw(11.37), x: vw(8.60), y: vw(19.85), image: BananaSlotOne, },
-      // { id: 2, width: vw(11.91), height: vw(24.25), x: vw(22.42), y: vw(7.86), image: BananaSlotTwo, },
-      { id: 1, width: s(149), height: s(106), x: s(63), y: s(166), image: BananaSlotOne, },
-      { id: 2, width: s(111), height: s(226), x: s(192), y: s(54), image: BananaSlotTwo, },
+      // { id: 1, width: 183, height: 125, x: 117, y: 174, image: AppleSlotOne, },
+      // { id: 2, width: 193, height: 170, x: 107, y: 59, image: AppleSlotTwo, },
+      // { id: 1, width: vw(19.64), height: vw(13.41), x: vw(12.55), y: vw(18.67), image: AppleSlotOne, },
+      // { id: 2, width: vw(20.71), height: vw(18.24), x: vw(11.48), y: vw(6.33), image: AppleSlotTwo, },
+
+      { id: 1, width: s(183), height: s(125), x: s(97), y: s(159), image: AppleSlotOne, },
+      { id: 2, width: s(193), height: s(170), x: s(87), y: s(44), image: AppleSlotTwo, },
     ],
 
     pieces: [
-      // { id: 1, width: 148, height: 108, startX: 42, startY: 194, image: BananaOne, },
-      // { id: 2, width: 112, height: 225, startX: 2.016, startY: 0.2, image: BananaTwo, },
-      // { id: 1, width: vw(15.88), height: vw(11.59), startX: 42, startY: 194, image: BananaOne, },
-      // { id: 2, width: vw(12.02), height: vw(24.14), startX: 2.016, startY: 0.2, image: BananaTwo, },
-      { id: 1, width: s(149), height: s(106), startX: s(42), startY: s(182), image: BananaOne, },
-      { id: 2, width: s(111), height: s(226), startX: s(2.016), startY: s(0.2), image: BananaTwo, },
+      // { id: 1, width: vw(19.64), height: vw(13.41), startX: 2.98, startY: 0, image: AppleOne, },
+      // { id: 2, width: vw(20.71), height: vw(18.24), startX: 23, startY: 129, image: AppleTwo, },
+      { id: 1, width: s(183), height: s(125), startX: s(2.98), startY: s(-15), image: AppleOne, },
+      { id: 2, width: s(193), height: s(170), startX: s(11), startY: s(119), image: AppleTwo, },
     ],
 
     fullpieces: [
-      // { id: 1, width: 107, height: 87, x: 49, y: 13, image: BananaFull, },
-      // { id: 1, width: vw(11.48), height: vw(9.33), x: vw(5.26), y: vw(1.39), image: BananaFull, },
-      { id: 1, width: s(93), height: s(81), x: s(39), y: s(6), image: BananaFull, },
+      // { id: 1, width: 97, height: 108, x: 58, y: 3, image: AppleFull, },
+      // { id: 1, width: vw(10.41), height: vw(11.59), x: vw(6.22), y: vw(0.32), image: AppleFull, },
+      { id: 1, width: s(97), height: s(99), x: s(37), y: s(-3), image: AppleFull, },
     ],
   };
 
   return (
     <View style={{ flex: 1 }}>
       <PuzzleGame
-        game={level3Data}
-        currentLevel={3}
+        game={level4Data}
+        currentLevel={4}
       />
       {showLevelOverlay && (
         <View style={styles.overlay}>
@@ -122,7 +121,7 @@ export default function PuzzleGame1() {
               },
             ]}
           >
-            <Text style={styles.levelText}>LEVEL 3</Text>
+            <Text style={styles.levelText}>LEVEL 4</Text>
           </Animated.View>
         </View>
       )}
