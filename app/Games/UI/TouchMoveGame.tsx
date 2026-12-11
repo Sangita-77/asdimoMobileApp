@@ -2,9 +2,9 @@ import { useState } from "react";
 import { View, Text, Pressable, useWindowDimensions, ImageBackground, Image } from "react-native";
 import { Theme } from "@/constants/theme";
 
-import styles from "./FullandEmpty.styles";
+import styles from "@/app/Games/Cognative/ConceptDevelopement/FullandEmpty.styles";
 import type { TouchGameProps } from "./TouchGame.type";
-import { getDynamicStyles, commonStyles } from  "../../../../constants/globalStyle";
+import { getDynamicStyles, commonStyles } from  "@/constants/globalStyle";
 
 export default function TouchGame({
   elementBG,

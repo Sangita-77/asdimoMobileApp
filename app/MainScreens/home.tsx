@@ -180,6 +180,13 @@ function LandingScreen() {
                     resizeMode="contain"
                   />
                 }
+              onPress={() => {
+              playClickSound();
+
+              transition.current?.cover(() => {
+                router.push(card.route);
+              });
+            }}
               />
               </View>
             </LinearGradient>
