@@ -158,33 +158,8 @@ export default function ArrangeThePattern2() {
 
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-
-  overlay: {
-    ...commonStyles.absoluteFill,
-    backgroundColor: "rgba(0,0,0,0.87)",
-    justifyContent: "center",
-    alignItems: "center",
-    zIndex: 999,
-  },
-
-  levelCircle: {
-    width: 220,
-    height: 220,
-    borderRadius: 999,
-    backgroundColor: "#ffffff22",
-    borderWidth: 4,
-    borderColor: "#95F21F",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  levelText: {
-    fontSize: 42,
-    color: "#fff",
-    fontFamily: "GroBold",
-    letterSpacing: 3,
-  },
+  container: { flex: 1, }, 
+  overlay: { ...commonStyles.absoluteFill, backgroundColor: "rgba(0,0,0,0.87)", justifyContent: "center", alignItems: "center", zIndex: 999, }, 
+  levelCircle: { width: 220, height: 220, borderRadius: 999, backgroundColor: "#ffffff22", borderWidth: 4, borderColor: "#95F21F", justifyContent: "center", alignItems: "center", }, 
+  levelText: { fontSize: 42, color: "#fff", fontFamily: "GroBold", letterSpacing: 3, },
 });

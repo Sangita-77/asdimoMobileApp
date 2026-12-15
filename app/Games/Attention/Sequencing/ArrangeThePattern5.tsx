@@ -17,13 +17,12 @@ import { commonStyles } from "../../../../constants/globalStyle";
 
 // IMAGES
 const RingsFull = require("@/assets/images/Arrange/stackrings01.png");
-const Box01 = require("@/assets/images/Arrange/ring1.png");
-const Box02 = require("@/assets/images/Arrange/ring2.png");
-const Box03 = require("@/assets/images/Arrange/ring3.png");
-const Box04 = require("@/assets/images/Arrange/ring4.png");
-const Box05 = require("@/assets/images/Arrange/ring5.png");
-// const Box03Slot = require("@/assets/images/Arrange/box03Slot.png");
-// const Box05Slot = require("@/assets/images/Arrange/box05Slot.png");
+const Ring01 = require("@/assets/images/Arrange/ring1.png");
+const Ring02 = require("@/assets/images/Arrange/ring2.png");
+const Ring03 = require("@/assets/images/Arrange/ring3.png");
+const Ring04 = require("@/assets/images/Arrange/ring4.png");
+const Ring05 = require("@/assets/images/Arrange/ring5.png");
+
 
 // LEVEL 5 BOARD BACKGROUND
 const Level5SlotBG = require("@/assets/images/Arrange/stackringbg.png");
@@ -76,11 +75,11 @@ export default function ArrangeThePattern5() {
       try {
         await Asset.loadAsync([
           RingsFull,
-          Box01,
-          Box02,
-          Box03,
-          Box04,
-          Box05,
+          Ring01,
+          Ring02,
+          Ring03,
+          Ring04,
+          Ring05,
           Level5SlotBG,
         ]);
 
@@ -139,19 +138,19 @@ export default function ArrangeThePattern5() {
 
     slots: [
       { id: 1, x: boardWidth * 0.35, y: (boardHeight - ringsfullSize) / 6, size: ringsfullSize, image: RingsFull, },
-      { id: 2, x: boxPositions.box01.left, y: boxPositions.box01.top, size: slotSize, image: Box01, opacity: 0, },
-      { id: 3, x: boxPositions.box02.left, y: boxPositions.box02.top, size: slotSize, image: Box02, opacity: 0, },
-      { id: 4, x: boxPositions.box03.left, y: boxPositions.box03.top, size: slotSize, image: Box03, opacity: 0, },
-      { id: 5, x: boxPositions.box04.left, y: boxPositions.box04.top, size: slotSize, image: Box04, opacity: 0, },
-      { id: 6, x: boxPositions.box05.left, y: boxPositions.box05.top, size: slotSize, image: Box05, opacity: 0, },
+      { id: 2, x: boxPositions.box01.left, y: boxPositions.box01.top, size: slotSize, image: Ring01, opacity: 0, },
+      { id: 3, x: boxPositions.box02.left, y: boxPositions.box02.top, size: slotSize, image: Ring02, opacity: 0, },
+      { id: 4, x: boxPositions.box03.left, y: boxPositions.box03.top, size: slotSize, image: Ring03, opacity: 0, },
+      { id: 5, x: boxPositions.box04.left, y: boxPositions.box04.top, size: slotSize, image: Ring04, opacity: 0, },
+      { id: 6, x: boxPositions.box05.left, y: boxPositions.box05.top, size: slotSize, image: Ring05, opacity: 0, },
     ],
 
     pieces: [
-      { id: 2, size: pieceSize, startX: trayWidth * 0.12, startY: (trayHeight - pieceSize) / 2, image: Box01, },
-      { id: 3, size: pieceSize, startX: trayWidth * 0.47, startY: (trayHeight - pieceSize) / 2, image: Box02, },
-      { id: 4, size: pieceSize, startX: trayWidth * 0.30, startY: (trayHeight - pieceSize) / 2, image: Box03, },
-      { id: 5, size: pieceSize, startX: trayWidth * 0.63, startY: (trayHeight - pieceSize) / 2, image: Box04, },
-      { id: 6, size: pieceSize, startX: trayWidth * 0.75, startY: (trayHeight - pieceSize) / 2, image: Box05, },
+      { id: 2, size: pieceSize, startX: trayWidth * 0.12, startY: (trayHeight - pieceSize) / 2, image: Ring01, },
+      { id: 3, size: pieceSize, startX: trayWidth * 0.47, startY: (trayHeight - pieceSize) / 2, image: Ring02, },
+      { id: 4, size: pieceSize, startX: trayWidth * 0.30, startY: (trayHeight - pieceSize) / 2, image: Ring03, },
+      { id: 5, size: pieceSize, startX: trayWidth * 0.63, startY: (trayHeight - pieceSize) / 2, image: Ring04, },
+      { id: 6, size: pieceSize, startX: trayWidth * 0.75, startY: (trayHeight - pieceSize) / 2, image: Ring05, },
     ],
   };
 

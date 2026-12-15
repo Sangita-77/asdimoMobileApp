@@ -601,69 +601,14 @@ export default function ArrangeThePattern({
 
 // STYLES
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-  },
-
-  container: {
-    flex: 1,
-    position: "relative",
-    alignItems: "center",
-    justifyContent: "center",
-    rowGap: 10,
-    paddingHorizontal: 10,
-    overflow: "visible",
-  },
-
-  controls: {
-    position: "absolute",
-    top: 25,
-    left: -10,
-    marginLeft: 15,
-    zIndex: 100,
-    width: 300,
-  },
-
-  titleBoard: {
-    height: 60,
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 20,
-  },
-
-  GameText: {
-    color: "#65320e",
-    fontSize: 19,
-    textAlign: "center",
-    fontFamily: Theme.fonts.GroBold,
-    paddingVertical: 0,
-    paddingHorizontal: 39,
-    marginTop: -5,
-  },
-
-  patternBoard: {
-    position: "relative",
-    overflow: "visible",
-    zIndex: 1,
-  },
-
-  slot: {
-    position: "absolute",
-    zIndex: 2,
-  },
-
-  animalImage: {
-    width: "100%",
-    height: "100%",
-  },
-
-  answerTray: {
-    position: "relative",
-    overflow: "visible",
-    zIndex: 10,
-  },
-  slotBackground: {
-    width: "auto",
-    height: "auto",
-  }
+  safeArea: { flex: 1, }, 
+  container: { flex: 1, position: "relative", alignItems: "center", justifyContent: "center", rowGap: 10, paddingHorizontal: 10, overflow: "visible", }, 
+  controls: { position: "absolute", top: 25, left: -10, marginLeft: 15, zIndex: 100, width: 300, }, 
+  titleBoard: { height: 60, alignItems: "center", justifyContent: "center", zIndex: 20, }, 
+  GameText: { color: "#65320e", fontSize: 19, textAlign: "center", fontFamily: Theme.fonts.GroBold, paddingVertical: 0, paddingHorizontal: 39, marginTop: -5, }, 
+  patternBoard: { position: "relative", overflow: "visible", zIndex: 1, }, 
+  slot: { position: "absolute", zIndex: 2, }, 
+  animalImage: { width: "100%", height: "100%", }, 
+  answerTray: { position: "relative", overflow: "visible", zIndex: 10, },
+  slotBackground: { width: "auto", height: "auto", }
 });
