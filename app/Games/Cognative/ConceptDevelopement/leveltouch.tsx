@@ -1,4 +1,4 @@
-import TouchGame from "./TouchMoveGame";
+import TouchGame from "../../UI/TouchMoveGame";
 
 const gameLevels = [
   {

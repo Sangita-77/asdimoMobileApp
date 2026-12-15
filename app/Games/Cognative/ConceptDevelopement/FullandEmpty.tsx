@@ -1,8 +1,8 @@
 
-import SharedBackground from "../../../../components/ui/CompoLoginBack";
-import TouchGame from "./TouchMoveGame";
+import SharedBackground from "@/components/ui/CompoLoginBack";
+import TouchGame from "../../UI/TouchMoveGame";
 
-import type { GameLevel } from "./TouchGame.type";
+import type { GameLevel } from "../../UI/TouchGame.type";
 
 export default function FullandEmpty() {
   const levels: GameLevel[] = [

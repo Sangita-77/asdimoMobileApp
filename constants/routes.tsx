@@ -38,6 +38,14 @@ export const ROUTES = {
     CONGNATIVE: "/Games/Cognative/ConceptDevelopement/FullandEmpty",
   },
 
+  ATTENTION:{
+    SEQUENCING_1: "/Games/Attention/Sequencing/ArrangeThePattern1",
+    SEQUENCING_2: "/Games/Attention/Sequencing/ArrangeThePattern2",
+    SEQUENCING_3: "/Games/Attention/Sequencing/ArrangeThePattern3",
+    SEQUENCING_4: "/Games/Attention/Sequencing/ArrangeThePattern4",
+    SEQUENCING_5: "/Games/Attention/Sequencing/ArrangeThePattern5",
+  },
+
   SHAPESORTING: {
     SHAPESORTING_1: "/Games/ShapeSorting/shapesorting11",
     SHAPESORTING_2: "/Games/ShapeSorting/shapesorting12",
