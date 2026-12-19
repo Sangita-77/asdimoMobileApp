@@ -20,13 +20,13 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ChalkCircle from "../../../components/AnimationCompo/Hinthand";
+import ChalkCircle from "../../../../../components/AnimationCompo/Hinthand";
 import {
   GameSessionControls,
   useGameSession,
-} from "../../../components/GameCompo/GameSession";
-import { commonStyles } from "../../../constants/globalStyle";
-import { Theme } from "../../../constants/theme";
+} from "../../../../../components/GameCompo/GameSession";
+import { commonStyles } from "../../../../../constants/globalStyle";
+import { Theme } from "../../../../../constants/theme";
 import DraggablePiece from "./DraggablePiece";
 
 // PRELOAD IMAGES
@@ -104,15 +104,15 @@ export default function ShapeSorting({
 
   useEffect(() => {
     const correctPlayer = createAudioPlayer(
-      require("../../../assets/musics/Correct.mp3"),
+      require("@/assets/musics/Correct.mp3"),
     );
 
     const wrongPlayer = createAudioPlayer(
-      require("../../../assets/musics/Wrong.mp3"),
+      require("@/assets/musics/Wrong.mp3"),
     );
 
     const winPlayer = createAudioPlayer(
-      require("../../../assets/musics/Win.mp3"),
+      require("@/assets/musics/Win.mp3"),
     );
 
     correctSoundRef.current = correctPlayer;

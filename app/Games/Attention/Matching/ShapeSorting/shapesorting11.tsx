@@ -9,7 +9,7 @@ import {
 } from "react-native";
 
 import ShapeSorting from "./shapesorting";
-import { commonStyles } from "../../../constants/globalStyle";
+import { commonStyles } from "../../../../../constants/globalStyle";
 
 // LOAD ONCE (outside component)
 const Star = require("@/assets/images/GameElements/Star.png");

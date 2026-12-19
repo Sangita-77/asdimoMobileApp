@@ -48,9 +48,9 @@ interface Category {
 const categories = [
   {
     id: 1,
-    title: "Matching",
+    title: "Attention",
     icon: images.Matching,
-    route: ROUTES.SHAPESORTING.SHAPESORTING_1,
+    route: ROUTES.ATTENTION.SEQUENCING_1,
   },
   {
     id: 2,

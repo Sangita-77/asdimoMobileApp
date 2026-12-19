@@ -13,5 +13,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-, "app/Games/ShapeSorting/shapesorting12.tsx", "app/Games/ShapeSorting/Backups", "app/Games/PuzzleGame/Backups", "app/MainScreens/demo"  ]
+, "app/Games/Attention/Matching/ShapeSorting/shapesorting12.tsx", "app/Games/Attention/Matching/ShapeSorting/Backups", "app/Games/PuzzleGame/Backups", "app/MainScreens/demo"  ]
 }

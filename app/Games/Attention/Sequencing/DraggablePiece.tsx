@@ -231,4 +231,4 @@ export default function DraggablePiece({
       </Animated.View>
     </GestureDetector>
   );
-}
+} 

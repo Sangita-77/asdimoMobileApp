@@ -19,7 +19,7 @@ const Hexagon = require("@/assets/images/GameElements/Hexagon.png");
 const HexagonSlot = require("@/assets/images/GameElements/HexagonSlot.png");
 const Round = require("@/assets/images/GameElements/Round.png");
 const RoundSlot = require("@/assets/images/GameElements/RoundSlot.png");
-import { commonStyles } from "../../../constants/globalStyle";
+import { commonStyles } from "../../../../../constants/globalStyle";
 
 
 
